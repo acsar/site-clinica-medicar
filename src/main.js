@@ -60,24 +60,25 @@ function renderDoctors() {
   setTimeout(() => {
     elements.doctorsContainer.innerHTML = displayDoctors.map(doctor => `
       <div class="animate-fade-up">
-        <div class="group relative bg-white rounded-[32px] overflow-hidden shadow-xl border border-gray-100 transition-all duration-500 hover:shadow-2xl hover:-translate-y-2">
-            <div class="aspect-[3/4] overflow-hidden">
+        <div class="group relative bg-white rounded-[32px] overflow-hidden border border-gray-100 transition-all duration-500 hover:-translate-y-2">
+            <div class="aspect-square overflow-hidden">
                 <img src="/assets/images/doctors/${doctor.foto}" 
                      alt="${doctor.name}" 
-                     class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700 group-hover:scale-110"
+                     class="w-full h-full object-cover grayscalexxx group-hover:grayscale-0 transition-all duration-700 group-hover:scale-110"
                      onerror="this.src='/assets/images/doctor.png'">
             </div>
-            <div class="absolute inset-0 bg-gradient-to-t from-primary/95 via-primary/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex flex-col justify-end p-8 text-white">
-                <p class="text-secondary font-bold text-[10px] uppercase tracking-widest mb-2 leading-tight">${doctor.registro}</p>
-                <a href="https://wa.me/5585996996266?text=Ol%C3%A1%21+Gostaria+de+agendar+uma+consulta+com+${encodeURIComponent(doctor.name)}" 
-                   class="bg-white text-primary font-bold py-3 px-6 rounded-2xl text-center hover:bg-secondary hover:text-white transition-all text-sm">
-                    Agendar Horário
-                </a>
-            </div>
-            <div class="p-6 bg-white group-hover:bg-gray-50 transition-colors">
-                <h4 class="text-lg font-black text-primary mb-1 leading-tight line-clamp-1">${doctor.name}</h4>
-                <p class="text-gray-500 font-medium text-xs mb-2">${doctor.especialidade}</p>
-                <p class="text-[10px] text-gray-400 font-bold uppercase tracking-wider">${doctor.registro}</p>
+            <div class="relative p-6 bg-white group-hover:bg-gray-50 transition-colors overflow-hidden">
+                <div class="transition-opacity duration-300 group-hover:opacity-0">
+                    <h4 class="text-lg font-black text-primary mb-1 leading-tight line-clamp-1">${doctor.name}</h4>
+                    <p class="text-gray-500 font-medium text-xs mb-2">${doctor.especialidade}</p>
+                    <p class="text-[10px] text-gray-400 font-bold uppercase tracking-wider">${doctor.registro}</p>
+                </div>
+                <div class="absolute inset-0 z-10 bg-gradient-to-t from-primary/95 via-primary/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex flex-col justify-end p-4 text-white">
+                    <a href="https://wa.me/5585996996266?text=Ol%C3%A1%21+Gostaria+de+agendar+uma+consulta+com+${encodeURIComponent(doctor.name)}" 
+                       class="btn-primary cursor-pointer font-bold py-3 px-6 rounded-2xl text-center hover:bg-secondary hover:text-white transition-all text-sm w-full">
+                        Agendar Horário
+                    </a>
+                </div>
             </div>
         </div>
       </div>
