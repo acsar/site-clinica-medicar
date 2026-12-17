@@ -57,6 +57,13 @@
             "foto": "12425ce.jpeg"
         },
         {
+            "id": 16,
+            "name": "Dr. Lucas Eufrasio",
+            "especialidade": "Cardiologista Ecocardiografista",
+            "registro": "crm 27227ce",
+            "foto": "27227ce.jpeg"
+        },
+        {
             "id": 11,
             "name": "Dra. Luciana Oliveira",
             "especialidade": "Cardiologista Ecocardiografista",
